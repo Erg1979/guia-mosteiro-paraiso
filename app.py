@@ -41,12 +41,12 @@ from google.oauth2 import service_account
 info = json.loads(st.secrets["GOOGLE_CREDENTIALS_JSON"])
 credentials = service_account.Credentials.from_service_account_info(
     info,
-    scopes=["[https://www.googleapis.com/auth/cloud-platform](https://www.googleapis.com/auth/cloud-platform)"],
+    scopes=["https://www.googleapis.com/auth/cloud-platform"],
 )
 
 client = genai.Client(
     vertexai=True,
-    project="528275213635",
+    project="gen-lang-client-0639465135",
     location="us-central1",
     credentials=credentials,
 )
