@@ -31,6 +31,8 @@ if not api_key:
 
 client = genai.Client(
     vertexai=True,
+    project="528275213635",
+    location="us-central1",
     api_key=st.secrets["GEMINI_API_KEY"],
 )
 
