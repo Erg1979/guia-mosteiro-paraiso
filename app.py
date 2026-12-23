@@ -24,17 +24,24 @@ st.image(
 
 
 # 3. Verifica se a chave da API está configurada
-api_key = os.getenv("GEMINI_API_KEY")
-if not api_key:
-    st.error("Chave da API não encontrada! Verifique o seu arquivo .env.")
-    st.stop()
+# api_key = os.getenv("GEMINI_API_KEY")
+# if not api_key:
+   # st.error("Chave da API não encontrada! Verifique o seu arquivo .env.")
+  #  st.stop()
 
-client = genai.Client(
-    vertexai=True,
-    project="528275213635",
-    location="us-central1",
-    api_key=st.secrets["GEMINI_API_KEY"],
-)
+#client = genai.Client(
+ #   vertexai=True,
+  #  project="528275213635",
+  #  location="us-central1",
+   # api_key=st.secrets["GEMINI_API_KEY"],
+#)
+import json
+from google.oauth2 import service_account
+
+info = json.loads(st.secrets["GOOGLE_CREDENTIALS_JSON"])
+credentials = service_account.Credentials.from_service_account_info(info, scopes=["[https://www.googleapis.com/auth/cloud-platform](https://www.googleapis.com/auth/cloud-platform)"])
+
+client = genai.Client(vertexai=True, project="528275213635", location="us-central1", credentials=credentials)
 
 # 4. Lê a base de conhecimento do mosteiro
 try:
