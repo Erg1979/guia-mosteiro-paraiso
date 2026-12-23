@@ -29,7 +29,10 @@ if not api_key:
     st.error("Chave da API não encontrada! Verifique o seu arquivo .env.")
     st.stop()
 
-client = genai.Client(api_key=api_key)
+client = genai.Client(
+    vertexai=True,
+    api_key=st.secrets["GEMINI_API_KEY"],
+)
 
 # 4. Lê a base de conhecimento do mosteiro
 try:
