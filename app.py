@@ -35,21 +35,17 @@ st.image(
   #  location="us-central1",
    # api_key=st.secrets["GEMINI_API_KEY"],
 #)
-import json
-from google.oauth2 import service_account
 
-info = json.loads(st.secrets["GOOGLE_CREDENTIALS_JSON"])
-credentials = service_account.Credentials.from_service_account_info(
-    info,
-    scopes=["https://www.googleapis.com/auth/cloud-platform"],
-)
+# 3. Configuração da conexão com o Google Gemini
 
-client = genai.Client(
-    vertexai=True,
-    project="gen-lang-client-0639465135",
-    location="us-central1",
-    credentials=credentials,
-)
+api_key = os.getenv("GEMINI_API_KEY")
+
+if not api_key:
+    st.error("Chave GEMINI_API_KEY não encontrada no arquivo .env.")
+    st.stop()
+
+client = genai.Client(api_key=api_key)
+
 
 # 4. Lê a base de conhecimento do mosteiro
 try:
