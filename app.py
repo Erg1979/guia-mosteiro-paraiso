@@ -13,24 +13,14 @@ st.set_page_config(
 )
 
 
-
-
-
-
-
 st.title("🌿 Guia Virtual — Mosteiro do Paraíso")
 st.subheader("Seu assistente para visitar os Agromonges em Torrinha (SP)")
 
 st.image(
-    "assets/mosteiro.jpg",
+    "assets/Mosteiro.jpg",
     caption="Mosteiro do Paraíso — Bairro do Patrimônio, Torrinha (SP)",
     width=350,
 )
-
-
-
-
-
 
 
 # 3. Verifica se a chave da API está configurada
