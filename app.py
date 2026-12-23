@@ -39,9 +39,17 @@ import json
 from google.oauth2 import service_account
 
 info = json.loads(st.secrets["GOOGLE_CREDENTIALS_JSON"])
-credentials = service_account.Credentials.from_service_account_info(info, scopes=["[https://www.googleapis.com/auth/cloud-platform](https://www.googleapis.com/auth/cloud-platform)"])
+credentials = service_account.Credentials.from_service_account_info(
+    info,
+    scopes=["[https://www.googleapis.com/auth/cloud-platform](https://www.googleapis.com/auth/cloud-platform)"],
+)
 
-client = genai.Client(vertexai=True, project="528275213635", location="us-central1", credentials=credentials)
+client = genai.Client(
+    vertexai=True,
+    project="528275213635",
+    location="us-central1",
+    credentials=credentials,
+)
 
 # 4. Lê a base de conhecimento do mosteiro
 try:
